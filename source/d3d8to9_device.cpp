@@ -1480,7 +1480,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 			if (SourceCode.find(reg) != std::string::npos && InstructionCount < 128)
 			{
 				++InstructionCount;
-				SourceCode.insert(DeclPosition + ConstantsCode.size(), "    mov " + reg + ", c0 /* initialize output register " + reg + " */\n");
+				SourceCode.insert(DeclPosition + ConstantsCode.size(), "    sge " + reg + ", c0, c0 /* initialize output register " + reg + " to 1 */\n");
 			}
 		}
 		for (size_t j = 0; j < 12; j++)
